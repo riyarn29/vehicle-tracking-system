@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.vehicle.driver.grpc";
+option java_outer_classname = "DriverProto";
+
+service DriverGrpcService {
+
+    rpc GetDriverStatus (DriverRequest) returns (DriverResponse);
+
+    rpc UpdateDriverStatus (UpdateDriverRequest) returns (DriverResponse);
+}
+
+message DriverRequest {
+    int64 driverId = 1;
+}
+
+message UpdateDriverRequest {
+    int64 driverId = 1;
+    string status = 2;
+}
+
+message DriverResponse {
+    int64 driverId = 1;
+    string status = 2;
+    string message = 3;
+}
